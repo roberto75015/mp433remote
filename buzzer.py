@@ -8,13 +8,13 @@ import board
 
 def init():
     global buzzer
-    if board.m5atom():
+    if board.m5atom() or board.m5nano():
         return
     buzzer = PWM(Pin(board.ifpico(28, 25), Pin.OUT))
 
 def playNote(frequency, duration, pause) :
     global buzzer
-    if board.m5atom():
+    if board.m5atom() or board.m5nano():
         return
     buzzer.duty_u16(board.ifpico(5000, 100))  # adjust loudness: smaller number is quieter.
     buzzer.freq(frequency)
@@ -23,7 +23,7 @@ def playNote(frequency, duration, pause) :
     time.sleep(pause)
     
 def play(sound=0):
-    if board.m5atom():
+    if board.m5atom() or board.m5nano():
         return
     notes = [
                 [440],

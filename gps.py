@@ -3,7 +3,8 @@ import board
 import drivers.atgm336h as atgm336h
 
 if board.m5():
-    gps = atgm336h.atgm336h(1, tx=2, rx=1)
+    #M5stack GPS v1.0#gps = atgm336h.atgm336h(2, tx=17, rx=16, baudrate=9600)
+    gps = atgm336h.atgm336h(1, tx=2, rx=1, baudrate=115200)
 else:
     gps = None
 

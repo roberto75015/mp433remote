@@ -12,6 +12,7 @@ import lcd
 import wifi
 import env4sensor
 import webserver
+import gps
 
 def getScreenContent(page, pageSize):
     lines = []
@@ -34,12 +35,15 @@ def getScreenContent(page, pageSize):
             ifconfig = wifi.wlan.ifconfig()
             lines.append("wifi:"+wifi.ssid+" IP:"+ifconfig[0]+" "+str(signal))
         elif x == (s:=s+1):
-            t = env4sensor.sensorValues()
-            if t is not None:
-                t = t + str.format(" {:.1f}C", board.temperature())
+            if gps.active():
+                lines.append(gps.data())
             else:
-                t = str.format("CPU Temp: {:.1f}C", board.temperature())
-            lines.append(t)
+                t = env4sensor.sensorValues()
+                if t is not None:
+                    t = t + str.format(" {:.1f}C", board.temperature())
+                else:
+                    t = str.format("CPU Temp: {:.1f}C", board.temperature())
+                lines.append(t)
         elif x == (s:=s+1):
             # battery level
             level = board.batteryLevel()

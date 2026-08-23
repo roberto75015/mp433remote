@@ -6,12 +6,17 @@ i2cbus = None
 def init():
 	global i2cbus
 	if m5():
-		machine.freq(240000000)
 		if m5core():
+			machine.freq(240000000)
 			i2cbus = machine.I2C(1, scl=machine.Pin(22), sda=machine.Pin(21), freq=400000)
 		elif m5atom():
+			machine.freq(240000000)
 			# AtomS3 port A, pin G1, G2 // Using I2C bus 1, 0 is alreadu used by LP5562
 			i2cbus = machine.I2C(1, scl=machine.Pin(1), sda=machine.Pin(2), freq=400000)
+		elif m5nano():
+			machine.freq(160000000)
+			# Nano port A, pin G1, G2
+			i2cbus = machine.I2C(0, scl=machine.Pin(1), sda=machine.Pin(2), freq=400000)
 		else:
 			i2cbus = None
 
@@ -21,8 +26,11 @@ def m5atom():
 def m5core():
 	return "Generic ESP32" in str(sys.implementation._machine)
 
+def m5nano():
+	return "M5Stack Nano" in str(sys.implementation._machine)
+
 def m5():
-	return m5core() or m5atom()
+	return m5core() or m5atom() or m5nano()
 
 def pico():
 	return not m5()
@@ -106,6 +114,7 @@ if __name__ == "__main__":
 	init()
 	print("M5Stack AtomS3:", m5atom())
 	print("M5Stack Core:", m5core())
+	print("M5Stack Nano:", m5nano())
 	print("Pico:", pico())
 	print("Temperature:", temperature())
 	print("Battery Level:", batteryLevel())

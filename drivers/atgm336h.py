@@ -5,7 +5,7 @@ import time
 import sys
 
 class atgm336h():
-    def __init__(self, id: Literal[0, 1, 2], tx: int, rx: int):
+    def __init__(self, id: Literal[0, 1, 2], tx: int, rx: int, baudrate:int):
         self.mode = 0
         self.antenna_state = "0"
         self.gps_time = ["00", "00", "00"]
@@ -21,7 +21,7 @@ class atgm336h():
         self.speed_ground_knot = "0"
         self.time_offset = 0
         self.uart = UART(id, tx=tx, rx=rx)
-        self.uart.init(115200, bits=8, parity=None, stop=1, rxbuf=1024)
+        self.uart.init(baudrate, bits=8, parity=None, stop=1, rxbuf=1024)
         self._timer = Timer(0)
         self._timer.init(mode=Timer.PERIODIC, freq=1, callback=self._monitor)
         self.set_work_mode(7)
@@ -159,10 +159,12 @@ class atgm336h():
                 break
             gps_data = self.uart.readline()
             if gps_data is not None and isinstance(gps_data, bytes):
-                self.last_active = time.time()
                 if gps_data[3:6] == b"GGA" and gps_data[-1] == b"\n"[0]:
                     self._decode_gga(gps_data.decode())
+                    self.last_active = time.time()
                 elif gps_data[3:6] == b"RMC" and gps_data[-1] == b"\n"[0]:
                     self._decode_rmc(gps_data.decode())
+                    self.last_active = time.time()
                 elif gps_data[3:6] == b"TXT" and gps_data[-1] == b"\n"[0]:
                     self._decode_txt(gps_data.decode())
+                    self.last_active = time.time()

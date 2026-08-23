@@ -45,6 +45,8 @@ def init():
         bpin = Pin(5, mode=Pin.IN, pull=Pin.PULL_UP)
     elif board.m5atom():
         bpin = Pin(41, mode=Pin.IN)
+    elif board.m5nano():
+        bpin = Pin(9, mode=Pin.IN)
     elif board.m5core():	# LCR: 39,38,37
         bpin = Pin(38, mode=Pin.IN)
     bpin.irq(handler=buttonirq)

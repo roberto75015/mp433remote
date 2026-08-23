@@ -7,9 +7,9 @@ print(sys.implementation._machine)
 
 # copy common files
 echo "*** Copying Common files"
-mpremote cp board.py button.py buzzer.py dio433.py env4sensor.py lcd.py main.py switches.py timesync.py webserver.py wifi.py wifiConfig.py :
+mpremote cp board.py button.py buzzer.py dio433.py env4sensor.py gps.py lcd.py main.py switches.py timesync.py webserver.py wifi.py wifiConfig.py :
 mpremote mkdir drivers
-mpremote cp drivers/bme280.py drivers/sht4x.py :drivers/
+mpremote cp drivers/atgm336h.py drivers/bme280.py drivers/sht4x.py :drivers/
 
 
 case $device in
