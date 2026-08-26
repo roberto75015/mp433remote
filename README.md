@@ -10,6 +10,7 @@ It runs 3 different devices:
     Raspberry Pico 2W,
     M5Stack AtomS3R,
     M5Stack Core 4M
+    M5Stack NanoC6
 
 On the Pico, I connected an 2x16 LCD display driven thru an i2c lcd controller, a buzzer for sound and a button all three connected via standard GPIO pins. The button is to scroll across the content shown on the LCD.
 
