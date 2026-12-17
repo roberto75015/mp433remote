@@ -10,6 +10,8 @@ Runs on: Raspberry Pi Pico W / Pico 2 W, M5Stack AtomS3R, M5Stack Core, M5Stack 
 - webserver.py: static page + /api/state (polled every 1s) + /api/l{n}on|off; old /l{n}on still works.
   Status polls do not count in nrequests, so an open page does not keep the display on.
 - main.py: asyncio UI loop; button: long press = switch mode, tap = next, long = flip, 10s timeout.
+- timesync.py: local gateway (SSID contains "xwaregw", returns local time) or NTP (UTC -> CET/CEST);
+  re-syncs daily at 03:30, hourly while failing.
 - button.py: debounced up/down state + press queue (fixed-size, no allocation in the IRQ handler).
 
 ## Deploy
@@ -24,6 +26,3 @@ Runs on: Raspberry Pi Pico W / Pico 2 W, M5Stack AtomS3R, M5Stack Core, M5Stack 
 - Never transmit at boot: saved switch states are only displayed.
 - Test host-side with stub modules (machine, board, lcd, dio433) in the scratchpad, not the repo.
 - wifiConfig.py holds credentials: never commit it.
-
-## Open issues
-- timesync.py: DST computed from the unsynced RTC, so the clock is 1h off after a cold boot in summer.

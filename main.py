@@ -117,7 +117,8 @@ async def main():
     wifi.connect()
 
     lcd.printlineCenter(lcd.centerLine(), "Syncing time..")
-    timesync.sync(local="xwaregw" in wifi.ssid)
+    localTime = "xwaregw" in wifi.ssid    # on the xware network, time comes from the gateway
+    timesync.sync(local=localTime)
     lcd.printline(lcd.centerLine(), "")
 
     asyncio.create_task(asyncio.start_server(webserver.webserver, "0.0.0.0", 80))
@@ -139,6 +140,8 @@ async def main():
     prevHint = None
 
     while True:
+        timesync.resyncIfDue(local=localTime)
+
         redraw = False
         while (d := button.nextPress()) is not None:
             redraw = True
