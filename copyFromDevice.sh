@@ -10,19 +10,19 @@ cd tmp
 echo "*** Copying Common files"
 
 
-for i in board.py button.py buzzer.py dio433.py env4sensor.py lcd.py main.py switches.py timesync.py webserver.py wifi.py wifiConfig.py
+for i in board.py button.py buzzer.py dio433.py env4sensor.py lcd.py main.py switches.py timesync.py webserver.py wifi.py wifiConfig.py gps.py
 do
 	mpremote cp :$i .
 	echo $i copied
 done
-for i in drivers/bme280.py drivers/sht4x.py :drivers/
+for i in drivers/bme280.py drivers/sht4x.py drivers/atgm336h.py
 do
 	mpremote cp :$i drivers/
 	echo $i copied
 done
 
 case $device in
-*RP2040*)
+*RP2*)		# rp2040 and rp2350
 	echo "*** Copying RPY Pico files"
 	mpremote cp :lcdpico.py .
 	mpremote cp :drivers/DIYables_MicroPython_LCD_I2C.py drivers/
@@ -30,7 +30,7 @@ case $device in
 *AtomS3*)
 	echo "*** Copying Atom files"
 	mpremote cp :tft_config_atoms3r.py .
-	mpremote cp :drivers/lp5562.py .
+	mpremote cp :drivers/lp5562.py drivers/
 	;;
 *ESP32*)
 	echo "*** Copying M5Core files"

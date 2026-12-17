@@ -3,8 +3,8 @@ import dio433
 
 switches = [
     # name, sender, interruptor
-    ( 'rasp3b', 7128122, 0 ),
-    ( 'sovol', 29014766, 0 ),
+    ( 'Qidi', 7128122, 0 ),
+    ( 'Rasp', 29014766, 0 ),
 #    ( 'unused', 7128122, 5 ),  # sound like a duplicate of the first one
 ]
 

@@ -76,9 +76,9 @@ def screenLines():
     return linez
 
 def backlightOn():
-    global backlight_is_on
+    global backlight_is_on, linezo
     lcdll.backlight_on()
-    if backlight_is_on:
+    if not backlight_is_on:
         linezo = [0] * lines()
     backlight_is_on = True
 

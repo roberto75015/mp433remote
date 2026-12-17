@@ -69,7 +69,8 @@ def transmit(onoff):
         send_pair(bit2Interruptor[i])
 
     pin.on()  # coupure données, verrou
-    time.sleep_us(275)  # attendre 275µs pin.off()  # verrou 2 de 2675µs pour signaler la fermeture du signal
+    time.sleep_us(275)  # attendre 275µs
+    pin.off()  # verrou 2 de 2675µs pour signaler la fermeture du signal
 
 def dio433(onoff=False, pinno=None, sender=29014766, interruptor=0):
     global pin

@@ -13,7 +13,7 @@ mpremote cp drivers/atgm336h.py drivers/bme280.py drivers/sht4x.py :drivers/
 
 
 case $device in
-*RP2040*)
+*RP2*)		# rp2040 and rp2350
 	echo "*** Copying RPY Pico files"
 	mpremote cp lcdpico.py :
 	mpremote cp drivers/DIYables_MicroPython_LCD_I2C.py :drivers/
