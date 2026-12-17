@@ -34,6 +34,7 @@ def play(sound=0):
                 [659, 784],
                 [440, 523, 659, 784],
                 [440, 494, 523, 587, 659, 698, 784],
+                [784, 659, 523],    # 8: switch selection cancelled
              ]
     
     for note in notes[sound]:
